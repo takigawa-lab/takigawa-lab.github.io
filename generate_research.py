@@ -13,11 +13,11 @@ CSV_PATH = ROOT / "research.csv"
 OUTPUT_PATH = ROOT / "research.html"
 
 SECTION_ORDER = [
-    ("thesis", "学位論文・卒業論文"),
-    ("talk", "学会発表"),
-    ("journal", "査読付き論文"),
-    ("conference", "国際会議論文"),
-    ("lecture", "講演"),
+    ("journal", "Peer-Reviewed Journal Articles"),
+    ("conference", "International Conference Papers"),
+    ("talk", "Presentations"),
+    ("lecture", "Invited Talks and Lectures"),
+    ("thesis", "Theses and Graduation Research"),
 ]
 
 
@@ -59,7 +59,7 @@ def render_section(records: list[dict[str, str]], category: str, heading: str) -
 
     parts = [f'    <section class="content-section">\n      <h2>{escape(heading)}</h2>']
     for year in sorted(grouped.keys(), reverse=True):
-        parts.append(f"      <h3 class=\"year-heading\">{escape(year)}年</h3>")
+        parts.append(f"      <h3 class=\"year-heading\">{escape(year)}</h3>")
         for record in grouped[year]:
             parts.append(render_record(record))
     parts.append("    </section>")
@@ -74,11 +74,11 @@ def build_html(records: list[dict[str, str]]) -> str:
     )
 
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>研究成果 | Takigawa Lab</title>
+    <title>Publications and Presentations | Takigawa Lab</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
       body {{
@@ -155,10 +155,10 @@ def build_html(records: list[dict[str, str]]) -> str:
   </head>
   <body>
     <div class="container">
-      <div class="nav"><a href="index.html">← トップページへ戻る</a></div>
+      <div class="nav"><a href="index.html">← Back to Home</a></div>
       <header>
-        <h1>研究成果</h1>
-        <p class="lead">2025年以降の業績を掲載しています。</p>
+        <h1>Publications and Presentations</h1>
+        <p class="lead">Publications, presentations, and theses since 2025.</p>
       </header>
 {sections}
     </div>
